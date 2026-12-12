@@ -50,7 +50,7 @@ jobs:
           releaseName: "DevKit ${{ github.ref_name }}"
           releaseBody: >
             Instaladores de DevKit para Windows y Linux.
-            Ver README para instrucciones. AplicaciÃ³n creada con IA (Rust + Tauri).
+            Ver README para instrucciones. Aplicación creada con IA (Rust + Tauri).
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}

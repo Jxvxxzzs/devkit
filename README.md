@@ -16,10 +16,10 @@ no hay cuentas, no hay anuncios y no hay "subir tu código a la nube".
 | 🎫 | **JWT** | Decodifica header/payload, humaniza `exp`/`iat`, avisa `alg=none` y expiración |
 | 🆔 | **UUID / NanoID** | Generación criptográfica en lote (1–100) |
 | ⏱️ | **Timestamps** | Epoch ↔ ISO 8601, detecta segundos o milisegundos automáticamente |
-| 🧬 | **JSON** | Valida (señala la línea del error), formatea, minifica, ordena claves |
+| 🧬 | **JSON** | Valida (muestra el error), formatea, minifica, ordena claves |
 | 🔗 | **URL** | Despiece completo: protocolo, host, puerto, ruta, params, fragmento |
 | 🎨 | **Colores WCAG** | Hex/RGB/HSL + ratio de contraste con veredicto AA/AAA y paleta derivada |
-| ⏰ | **Cron** | Explica expresiones cron en español y calcula las próximas 5 ejecuciones |
+| ⏰ | **Cron** | Explica expresiones cron en español y calcula las próximas 5 ejecuciones (nota: si restringes día-del-mes y día-de-semana a la vez, exige ambos) |
 | 🔀 | **Diff** | Compara textos línea por línea (LCS) con estadísticas |
 | 🔠 | **Texto** | camelCase, snake_case, kebab, CONSTANT, slug + conteos |
 

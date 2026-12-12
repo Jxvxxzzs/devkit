@@ -70,6 +70,10 @@
       </table>
       <p class="small muted">En la zona horaria de tu equipo.</p>
     {/if}
+    <p class="small muted">
+      Nota: si restringes día-del-mes y día-de-semana a la vez, aquí deben
+      cumplirse ambos (algunos crons estándar usan "o" en ese caso).
+    </p>
   </div>
 {/if}
 

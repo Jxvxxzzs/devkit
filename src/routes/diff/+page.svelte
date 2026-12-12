@@ -3,10 +3,23 @@
 
   let a = $state("");
   let b = $state("");
+  let forzar = $state(false);
 
-  const lineas = $derived(diffLineas(a, b));
+  // Límites anti-congelación: la matriz LCS crece como (n+1)(m+1).
+  const MAX_LINEAS = 5000;
+  const MAX_RENDER = 2000;
+
+  const lineasA = $derived(a ? a.split("\n").length : 0);
+  const lineasB = $derived(b ? b.split("\n").length : 0);
+  const excede = $derived(lineasA > MAX_LINEAS || lineasB > MAX_LINEAS);
+
+  const lineas = $derived.by(() => {
+    if (excede && !forzar) return [];
+    return diffLineas(a, b);
+  });
   const stats = $derived(estadisticasDiff(lineas));
-  const sinCambios = $derived(a === b);
+  const sinCambios = $derived(!excede && a === b);
+  const render = $derived(lineas.slice(0, MAX_RENDER));
 </script>
 
 <h1>🔀 Diff</h1>
@@ -23,7 +36,15 @@
   </div>
 </div>
 
-{#if a || b}
+{#if excede}
+  <div class="error-box mt">
+    Textos grandes ({lineasA} y {lineasB} líneas; límite recomendado {MAX_LINEAS}).
+    El LCS puede consumir mucha memoria.
+    <button class="small" onclick={() => (forzar = true)}>Comparar de todos modos</button>
+  </div>
+{/if}
+
+{#if (a || b) && (!excede || forzar)}
   <div class="row mt">
     <span class="chip ok">+{stats.agregadas} agregadas</span>
     <span class="chip bad">−{stats.quitadas} quitadas</span>
@@ -31,9 +52,10 @@
   </div>
 
   <div class="card mt">
-    <pre class="out mono">{#each lineas as l, i (i)}<span
+    <pre class="out mono">{#each render as l, i (i)}<span
       class={l.tipo === "mas" ? "diff-add" : l.tipo === "menos" ? "diff-del" : "diff-ctx"}>{l.tipo === "mas" ? "+" : l.tipo === "menos" ? "−" : " "}{l.texto}</span>
-{/each}</pre>
+{/each}{#if lineas.length > MAX_RENDER}
+<span class="diff-ctx">… {lineas.length - MAX_RENDER} líneas más no mostradas</span>{/if}</pre>
   </div>
 {/if}
 

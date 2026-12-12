@@ -85,10 +85,8 @@ export function parsearCron(expr: string): CronParseado | null {
   return { campos, explicacion, errores: [] };
 }
 
-/** ¿Dispara este cron en la fecha dada? (hora local) */
-export function disparaEn(expr: string, fecha: Date): boolean {
-  const p = parsearCron(expr);
-  if (!p || p.errores.length) return false;
+/** ¿Dispara este cron (ya parseado) en la fecha dada? (hora local) */
+function disparaParseado(p: CronParseado, fecha: Date): boolean {
   const [min, hor, dom, mes, dow] = p.campos;
   return (
     min.valores.includes(fecha.getMinutes()) &&
@@ -99,15 +97,39 @@ export function disparaEn(expr: string, fecha: Date): boolean {
   );
 }
 
-/** Próximas N ejecuciones a partir de una fecha (minuto exacto, hora local). */
+/** ¿Dispara este cron en la fecha dada? (hora local) */
+export function disparaEn(expr: string, fecha: Date): boolean {
+  const p = parsearCron(expr);
+  if (!p || p.errores.length) return false;
+  return disparaParseado(p, fecha);
+}
+
+/**
+ * Próximas N ejecuciones a partir de una fecha (hora local).
+ * Parsea UNA sola vez y salta por día cuando la hora/minuto del cron
+ * no puede coincidir (evita recorrer minuto a minuto expresiones raras).
+ */
 export function proximasEjecuciones(expr: string, desde: Date, n = 5): Date[] {
+  const p = parsearCron(expr);
+  if (!p || p.errores.length) return [];
+  const [min, hor, dom, mes, dow] = p.campos;
   const out: Date[] = [];
   const d = new Date(desde);
   d.setSeconds(0, 0);
   d.setMinutes(d.getMinutes() + 1);
   const limite = desde.getTime() + 366 * 86_400_000; // un año
   while (out.length < n && d.getTime() < limite) {
-    if (disparaEn(expr, d)) out.push(new Date(d));
+    if (!mes.valores.includes(d.getMonth() + 1)) {
+      // salta al día 1 del siguiente mes (nada de este mes dispara)
+      d.setDate(1);
+      d.setMonth(d.getMonth() + 1);
+      d.setHours(0, 0, 0, 0);
+      continue;
+    }
+    if (dow.valores.includes(d.getDay()) && dom.valores.includes(d.getDate()) &&
+        hor.valores.includes(d.getHours()) && min.valores.includes(d.getMinutes())) {
+      out.push(new Date(d));
+    }
     d.setMinutes(d.getMinutes() + 1);
   }
   return out;

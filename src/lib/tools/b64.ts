@@ -27,13 +27,18 @@ export function b64Decode(b64: string): string {
   return new TextDecoder().decode(bytes);
 }
 
-/** true si el texto parece Base64 válido y decodifica a UTF-8. */
+/** true si el texto parece Base64 válido y decodifica a UTF-8 imprimible.
+ *  Heurística: exige formato y que el resultado tenga pocos caracteres
+ *  de control (evita ofrecer "decodificados" con basura para texto normal). */
 export function esB64(texto: string): boolean {
   const t = texto.trim();
   if (!t || !/^[A-Za-z0-9+/\-_]+={0,2}$/.test(t)) return false;
   try {
-    b64Decode(t);
-    return true;
+    const decodificado = b64Decode(t);
+    const control = [...decodificado].filter(
+      (c) => c.charCodeAt(0) < 9 || (c.charCodeAt(0) > 13 && c.charCodeAt(0) < 32),
+    ).length;
+    return control / Math.max(1, decodificado.length) < 0.1;
   } catch {
     return false;
   }

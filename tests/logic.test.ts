@@ -193,12 +193,9 @@ describe("color", () => {
   });
   it("texto legible sobre fondo", () => {
     expect(textoLegible(hexARgb("#000000")!)).toBe("#ffffff");
-    expect(textoLegible(hexARbg_fix("#ffffff")!)).toBe("#000000");
+    expect(textoLegible(hexARgb("#ffffff")!)).toBe("#000000");
   });
 });
-
-// helper para no romper el test si escribo mal el nombre
-function hexARbg_fix(h: string) { return hexARgb(h); }
 
 describe("cron", () => {
   it("parsea y explica", () => {

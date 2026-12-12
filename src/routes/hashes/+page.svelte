@@ -5,9 +5,10 @@
   let texto = $state("");
   let resultados = $state<Record<string, string>>({});
 
-  const RIDICULAMENTE_LARGO = 100000;
+  const LIMITE = 500000;
+  const truncado = $derived(texto.length > LIMITE);
   $effect(() => {
-    const t = texto.slice(0, RIDICULAMENTE_LARGO);
+    const t = texto.slice(0, LIMITE);
     if (!t) { resultados = {}; return; }
     let cancelado = false;
     void Promise.all(
@@ -21,10 +22,14 @@
 </script>
 
 <h1>#️⃣ Hashes</h1>
-<p class="muted small">MD5 (para claves de caché, no para seguridad) y familia SHA. Cálculo local al instante.</p>
+<p class="muted small">MD5 (para sumas de verificación, no para seguridad) y familia SHA. Cálculo local al instante.</p>
 
 <label for="hash-in">Texto</label>
 <textarea id="hash-in" bind:value={texto} placeholder="Texto a hashear…"></textarea>
+
+{#if truncado}
+  <p class="chip warn mt">Se hashean los primeros {LIMITE.toLocaleString("es")} caracteres (entrada: {texto.length.toLocaleString("es")}).</p>
+{/if}
 
 <div class="grid mt">
   {#each HASHES as h (h.nombre)}

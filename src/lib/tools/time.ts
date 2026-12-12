@@ -28,13 +28,14 @@ export function isoAepoch(iso: string): { s: number; ms: number } | null {
 export function relativo(fecha: Date, ahora: number = Date.now()): string {
   const diff = fecha.getTime() - ahora;
   const abs = Math.abs(diff);
-  const unidades: [number, string][] = [
-    [1000, "segundo"], [60_000, "minuto"], [3_600_000, "hora"],
-    [86_400_000, "día"], [2_592_000_000, "mes"], [31_536_000_000, "año"],
+  const unidades: [number, string, string][] = [
+    [1000, "segundo", "segundos"], [60_000, "minuto", "minutos"],
+    [3_600_000, "hora", "horas"], [86_400_000, "día", "días"],
+    [2_592_000_000, "mes", "meses"], [31_536_000_000, "año", "años"],
   ];
   let elegida = unidades[0];
   for (const u of unidades) if (abs >= u[0]) elegida = u;
   const n = Math.max(1, Math.round(abs / elegida[0]));
-  const plural = n === 1 ? "" : (elegida[1].endsWith("día") ? "s" : "s");
-  return diff < 0 ? `hace ${n} ${elegida[1]}${plural}` : `en ${n} ${elegida[1]}${plural}`;
+  const unidad = n === 1 ? elegida[1] : elegida[2];
+  return diff < 0 ? `hace ${n} ${unidad}` : `en ${n} ${unidad}`;
 }

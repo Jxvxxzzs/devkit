@@ -5,7 +5,7 @@
     { href: "/jwt", icon: "🎫", titulo: "JWT", desc: "Decodifica tokens: header, payload, fechas y avisos de seguridad." },
     { href: "/ids", icon: "🆔", titulo: "UUID / NanoID", desc: "Genera identificadores únicos en lote." },
     { href: "/tiempo", icon: "⏱️", titulo: "Timestamps", desc: "Epoch ↔ ISO, en segundos o milisegundos." },
-    { href: "/json", icon: "🧬", titulo: "JSON", desc: "Valida (con línea del error), formatea, minifica y ordena claves." },
+    { href: "/json", icon: "🧬", titulo: "JSON", desc: "Valida, formatea, minifica y ordena claves." },
     { href: "/url", icon: "🔗", titulo: "URL", desc: "Despieza y reconstruye URLs con parámetros." },
     { href: "/color", icon: "🎨", titulo: "Colores WCAG", desc: "Hex/RGB/HSL y ratio de contraste AA/AAA." },
     { href: "/cron", icon: "⏰", titulo: "Cron", desc: "Expresa expresiones cron en español y mira las próximas ejecuciones." },

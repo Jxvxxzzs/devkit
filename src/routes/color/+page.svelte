@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { copiar } from "#lib/clipboard";
   import { hexARgb, hslARgb, rgbAHex, rgbAHsl, textoLegible, veredictoWcag } from "#lib/tools/color";
 
   let hex1 = $state("#0f5c4c");
@@ -72,7 +73,7 @@
     <div class="row">
       {#each paleta as c (c)}
         <button class="swatch" style="background: {c}" aria-label="Copiar {c}"
-                onclick={() => navigator.clipboard?.writeText(c)}>{c}</button>
+                onclick={() => void copiar(c)}>{c}</button>
       {/each}
     </div>
   </div>

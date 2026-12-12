@@ -2,35 +2,26 @@
 
 ## Filosofía
 
-Pisto es **local primero**:
+DevKit es una caja de herramientas **100 % local**:
 
-- No hace **ninguna** conexión a internet: sin banco, sin APIs, sin telemetría,
-  sin anuncios y sin analítica.
-- No pide cuentas ni registro: no hay servidores con tus datos.
-- Los datos viven en una base SQLite en la carpeta de datos de tu usuario
-  (`%APPDATA%\io.github.jxvxxzzs.pisto` en Windows).
-- Las tasas de cambio son **manuales**: tú decides y escribes los valores.
+- **No hace ninguna conexión a internet.** La CSP de la app prohíbe
+  orígenes remotos y `connect-src` está limitado al IPC interno.
+- No incluye analítica, telemetría, anuncios ni cuentas.
+- No hay base de datos ni almacenamiento persistente: los textos que pegas
+  viven solo en la memoria de la ventana y desaparecen al cerrarla.
+- El procesamiento (hashes, JSON, JWT, cron…) ocurre en el frontend, aislado
+  por la política de seguridad de Tauri; el backend Rust no expone comandos.
 
-## Datos sensibles
+## Consideraciones específicas
 
-- La base de datos no va cifrada: es el mismo nivel de protección que tu
-  cuenta de usuario de Windows/Linux. Si compartes la computadora, usa
-  sesiones separadas.
-- Los respaldos (JSON) y exportaciones (CSV) contienen tus datos en texto
-  plano: guárdalos donde tú controles el acceso.
-- Puedes borrar todo desinstalando la app y eliminando la carpeta de datos.
+- **Tokens JWT**: al decodificar un token, este permanece en memoria de la
+  ventana. Nunca se envía a ningún servicio (la app no podría: no tiene red).
+- **Portapapeles**: copiar resultados usa la API estándar del WebView con un
+  fallback local; no se registra nada.
+- **MD5**: se incluye por compatibilidad (sumas de verificación), no para
+  usos de seguridad; la interfaz lo deja claro.
 
 ## Reporte de vulnerabilidades
 
-Por favor abre un [issue](https://github.com/Jxvxxzzs/pisto/issues) describiendo
-el problema. Es un proyecto de demostración con soporte comunitario.
-
-## Nota sobre auditoría de dependencias npm
-
-Durante el desarrollo se detectaron avisos de `npm audit` en `@sveltejs/kit`
-(SSR, prerender y formularios remotos). Se migró a SvelteKit 3 / adapter-static 4
-con `npm audit fix`, quedando **0 vulnerabilidades conocidas**. Además, Pisto
-compila como SPA estática embebida en Tauri: no hay servidor Node en
-producción, por lo que las clases de vulnerabilidad descritas en esos avisos
-(redirecciones de formularios, cabeceras de caché en prerender, parsing de
-formularios remotos) no aplican a la aplicación empaquetada.
+Abre un [issue](https://github.com/Jxvxxzzs/devkit/issues) describiendo el
+problema. Proyecto de demostración con soporte comunitario.
