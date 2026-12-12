@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "DevKit",
+  "version": "0.1.0",
+  "identifier": "io.github.jxvxxzzs.devkit",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "DevKit — caja de herramientas para programadores",
+        "width": 1180,
+        "height": 800,
+        "minWidth": 380,
+        "minHeight": 620,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: asset: http://asset.localhost; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "DeveloperTools",
+    "shortDescription": "Caja de herramientas para programadores, 100 % offline",
+    "longDescription": "DevKit reúne las herramientas que un programador usa a diario — Base64, hashes, JWT, UUID, timestamps, JSON, URL, colores con contraste WCAG, cron, diff y conversión de casos de texto — en una sola app de escritorio, en español, sin conexión a internet y sin cuentas. Todo el procesamiento es local.",
+    "copyright": "MIT · 2026",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}
