@@ -12,16 +12,17 @@
 </script>
 
 {#if etiqueta}
-  <span class="muted small">{etiqueta}</span>
+  <span class="etiqueta">{etiqueta}</span>
 {/if}
-<div class="spread caja">
+<div class="caja spread">
   <code class="out">{texto || "—"}</code>
-  <button class="ghost" title="Copiar" aria-label="Copiar al portapapeles"
+  <button class="ghost copy" title="Copiar" aria-label="Copiar al portapapeles"
           onclick={() => void copiarAhora()}>{copiado ? "✓" : "📋"}</button>
 </div>
 
 <style>
-  .caja { align-items: stretch; }
-  .out { flex: 1; min-height: 1.4rem; }
-  button { align-self: center; }
+  .etiqueta { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.3rem; }
+  .caja { align-items: center; gap: 0.5rem; }
+  .out { flex: 1; min-height: 1.4rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  button.copy { align-self: center; min-width: 44px; padding: 0 0.7rem; font-size: 1rem; }
 </style>

@@ -14,28 +14,51 @@
   ];
 </script>
 
-<h1>🧰 DevKit</h1>
-<p class="muted">
-  Once herramientas de todos los días para programadores — sin conexión,
-  sin cuentas y sin que tus datos salgan de esta ventana.
-</p>
+<div class="hero">
+  <div>
+    <h1>🧰 DevKit</h1>
+    <p class="muted">Once herramientas de todos los días para programadores — sin conexión, sin cuentas y sin que tus datos salgan de esta ventana.</p>
+  </div>
+</div>
 
 <div class="grid tarjetas">
   {#each herramientas as h (h.href)}
     <a class="card t" href={h.href}>
       <div class="spread">
-        <h2>{h.icon} {h.titulo}</h2>
-        <span class="flecha">→</span>
+        <div class="ico-chip" style="--c: var(--brand2);">{h.icon}</div>
+        <span class="arrow">→</span>
       </div>
+      <h2>{h.titulo}</h2>
       <p class="small muted">{h.desc}</p>
     </a>
   {/each}
 </div>
 
 <style>
-  .tarjetas { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
-  .t { color: inherit; text-decoration: none; transition: border-color .12s, transform .12s; }
-  .t:hover { border-color: var(--brand); text-decoration: none; transform: translateY(-2px); }
-  .flecha { color: var(--muted); }
-  h2 { font-size: 1rem; margin: 0; }
+  .hero { margin: 0 0 1.25rem; }
+  .hero h1 { font-size: 1.35rem; margin-bottom: 0.25rem; }
+  .hero p { margin: 0; }
+
+  .tarjetas { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); margin-top: 0.5rem; }
+  .t {
+    color: inherit; text-decoration: none;
+    display: flex; flex-direction: column; gap: 0.6rem;
+    padding: 1rem 1.1rem;
+    transition: border-color 0.15s, transform 0.12s, background 0.15s;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: var(--radius);
+  }
+  .t:hover { border-color: var(--line-hover); background: var(--surface-hover); transform: translateY(-2px); }
+  .t:active { transform: scale(0.98); }
+  .spread { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+  .ico-chip {
+    width: 34px; height: 34px; border-radius: 10px;
+    display: grid; place-items: center; font-size: 1.4rem; line-height: 1;
+    background: var(--bg2); border: 1px solid var(--line);
+  }
+  .ico-chip[style] { color: var(--c); border-color: var(--c); background: rgba(163, 113, 247, 0.10); }
+  .arrow { color: var(--muted); font-size: 1.1rem; }
+  h2 { font-size: 1rem; margin: 0; color: var(--ink); }
+  .small { margin-top: 0.25rem; }
 </style>
